@@ -155,6 +155,9 @@ jobs:
           brew install lld@20 dtc mtools bison unifdef glslang blacktop/tap/ipsw
           LLVM_PREFIX=$(brew --prefix llvm@20)
           LLD_PREFIX=$(brew --prefix lld@20)
+          # NativeMetal's host check searches PATH (or the unversioned brew
+          # prefix) for llvm-objcopy; expose only this tool, not clang.
+          ln -sf "$LLVM_PREFIX/bin/llvm-objcopy" /usr/local/bin/llvm-objcopy
           BISON_PREFIX=$(brew --prefix bison)
           {
             echo "$HOME/.cargo/bin"
